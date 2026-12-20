@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CargoTrack 360 — Suivi colis & gestion CAISSEPRO</title>
+<style>
+:root{--navy:#0b1f33;--navy2:#123653;--blue:#2563eb;--cyan:#67e8f9;--bg:#f4f7fb;--ink:#14263a;--muted:#718096;--line:#e2e8f0;--white:#fff;--green:#0f9f6e;--amber:#b7791f;--red:#c2413b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top right,#e8f4ff 0,transparent 36%),var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(115deg,var(--navy),#123b5d);color:#fff;padding:18px max(18px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 10px 30px #0b1f331a}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;flex:0 0 52px;border-radius:15px;overflow:hidden;display:grid;place-items:center;box-shadow:0 7px 20px #1d75d54a;background:#0b1f33}.brand-logo{display:block;width:100%;height:100%}.brand h1{margin:0;font-size:22px;letter-spacing:-.5px}.brand p{margin:1px 0 0;color:#c4d8e8;font-size:12px}.pill{font-size:12px;background:#ffffff12;border:1px solid #ffffff30;border-radius:99px;padding:7px 12px;color:#e3f4ff}.navlinks{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.navlinks a{color:#e3f4ff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 10px;border-radius:9px}.navlinks a:hover{background:#ffffff14}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.hero-actions button{margin:0;width:auto}.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 20px}.feature{background:#fff;border:1px solid #e5ebf2;border-radius:16px;padding:16px;box-shadow:0 5px 22px #1a365008}.feature .ficon{font-size:23px}.feature strong{display:block;margin:6px 0 3px}.feature p{margin:0;color:var(--muted);font-size:12px}.section-anchor{scroll-margin-top:16px}
+main{max-width:1160px;margin:28px auto;padding:0 18px 50px}.intro{background:linear-gradient(120deg,#0e2a44,#164e78);color:white;border-radius:22px;padding:25px 26px;display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:20px;flex-wrap:wrap;box-shadow:0 15px 35px #0d31531c;position:relative;overflow:hidden}.intro:after{content:'⌁';position:absolute;right:22%;top:-60px;font-size:200px;line-height:1;color:#ffffff09;pointer-events:none}.intro>div,.intro button{position:relative;z-index:1}.intro h2{font-size:clamp(24px,4vw,31px);letter-spacing:-.8px;margin:0 0 6px}.intro p{color:#d1e4f2;margin:0;max-width:670px}.intro .secondary{background:#ffffff;color:#174c75}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}.stat,.panel{background:var(--white);border:1px solid #e5ebf2;border-radius:18px;box-shadow:0 5px 22px #1a365008}.stat{padding:17px 19px;position:relative;overflow:hidden}.stat:after{content:'';position:absolute;right:-16px;top:-20px;width:78px;height:78px;border-radius:50%;background:#eff6ff}.stat span{color:var(--muted);font-size:12px;font-weight:650;position:relative;z-index:1}.stat strong{display:block;font-size:29px;letter-spacing:-.8px;margin-top:4px;position:relative;z-index:1}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.panel{padding:22px}.panel h3{margin:0 0 5px;font-size:19px;letter-spacing:-.25px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px;color:#34465a}input,select,textarea{width:100%;font:inherit;border:1px solid #d5dee8;border-radius:11px;padding:12px 13px;background:#fbfdff;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px #2563eb17;background:white}input::placeholder,textarea::placeholder{color:#9aa8b8}textarea{min-height:82px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mode{position:relative}.mode input{position:absolute;opacity:0;width:1px;height:1px}.mode label{margin:0;text-align:center;border:1px solid var(--line);border-radius:13px;padding:12px 4px;cursor:pointer;font-weight:650;font-size:12px;background:#fbfdff;transition:.15s}.mode .emoji{display:block;font-size:24px;margin-bottom:4px}.mode input:checked+label{border-color:var(--blue);background:#eff6ff;color:#174ec7;box-shadow:inset 0 0 0 1px var(--blue)}
+button{border:0;border-radius:11px;padding:12px 15px;font:inherit;font-weight:750;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}button:active{transform:scale(.985)}.primary{background:linear-gradient(100deg,#2563eb,#167acb);color:white;width:100%;margin-top:19px;box-shadow:0 7px 15px #2563eb22}.primary:hover{box-shadow:0 10px 20px #2563eb30}.secondary{background:#edf4fb;color:#1a5684}.danger{background:#fff0ee;color:#a43d32;padding:7px 10px;font-size:12px}.notice{display:none;margin-top:13px;background:#e9f9f1;color:#126b49;padding:12px 13px;border:1px solid #c8f0dc;border-radius:11px;font-size:13px}
+.listhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.count{font-size:12px;color:#53677d;background:#f1f5f9;border-radius:99px;padding:5px 9px;white-space:nowrap}.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:14px}.tools input{margin:0}.shipments{display:grid;gap:12px;margin-top:15px}.copybtn{background:#edf7ff;color:#175fbe;font-size:12px;padding:8px 10px}.mini-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.shipment{border:1px solid #e0e8f0;border-radius:15px;padding:15px;background:linear-gradient(180deg,#fff,#fcfdff)}.shiptop{display:flex;justify-content:space-between;gap:10px;align-items:start}.tracking{font-weight:850;color:#175fbe;letter-spacing:.35px;font-size:13px}.status{display:inline-block;background:#eaf4ff;color:#155c9c;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:750;margin-top:7px}.route{font-weight:750;margin:12px 0 4px;font-size:16px;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.timeline{border-left:2px solid #dbe8f5;margin:14px 0 0 5px;padding-left:15px;display:grid;gap:13px}.event{position:relative;font-size:13px}.event:before{content:'';position:absolute;left:-21px;top:5px;width:9px;height:9px;border-radius:50%;background:#2387e8;border:3px solid white;box-shadow:0 0 0 1px #2387e8}.event small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.event .evmode{color:#557185;font-size:11px}.empty{border:1px dashed #cbd8e6;border-radius:14px;padding:27px 16px;text-align:center;color:var(--muted);font-size:13px;background:#fbfdff}.inlinebtn{font-size:12px;padding:8px 10px;white-space:nowrap}.footer{margin-top:22px;color:var(--muted);font-size:12px;text-align:center;padding:14px}
+#clientTracking{margin-top:18px!important;background:linear-gradient(180deg,#fff,#f9fcff)}#trackResult .shipment{margin-top:14px}.footer{max-width:800px;margin:20px auto 0}
+@media(max-width:800px){main{margin:18px auto;padding:0 12px 32px}.layout{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:24px}.panel{padding:17px}.intro{padding:21px;border-radius:18px}.features{grid-template-columns:1fr}.navlinks{width:100%;justify-content:flex-start}}
+@media(max-width:430px){.tools{grid-template-columns:1fr}header{padding:14px}.brand h1{font-size:20px}.brand p{max-width:215px;font-size:11px}.pill{font-size:11px}.grid2{grid-template-columns:1fr;gap:0}.modes{gap:5px}.mode label{font-size:11px;padding:10px 2px}.intro h2{font-size:24px}.shiptop{flex-wrap:wrap}.shiptop button{margin-left:auto}.stat span{font-size:11px}.stat strong{font-size:22px}}
+
+.route-board{margin:0 0 20px;background:linear-gradient(135deg,#0b1f33,#164e78);border-radius:19px;padding:20px;color:#fff;box-shadow:0 10px 28px #0b1f3318;overflow:hidden}.route-board-head{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}.route-board h3{margin:0 0 4px;font-size:19px}.route-board p{margin:0;color:#c9deed;font-size:12px}.route-board select{max-width:100%;width:min(100%,320px);background:#fff;color:#14263a;border:0}.route-canvas{margin-top:15px;border:1px solid #ffffff24;border-radius:15px;background:radial-gradient(ellipse at 20% 30%,#2a73924a,transparent 35%),radial-gradient(ellipse at 80% 70%,#2a73924a,transparent 35%),#ffffff08;padding:14px}.route-svg{width:100%;height:auto;display:block;max-height:200px}.route-labels{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start;margin-top:7px}.route-labels div:last-child{text-align:right}.route-labels strong{display:block;font-size:13px;overflow-wrap:anywhere}.route-labels small{display:block;color:#bdd8e8;font-size:11px}.route-summary{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.route-chip{border:1px solid #ffffff2c;background:#ffffff12;border-radius:99px;padding:6px 10px;font-size:11px;color:#e6f5ff}.route-empty{padding:15px 0;color:#c9deed;font-size:13px}.route-note{margin-top:10px!important;font-size:11px!important;color:#bdd8e8!important}
+@media(max-width:430px){.route-board{padding:16px}.route-board select{width:100%;max-width:none}.route-labels strong{font-size:12px}}
+
+@media print{body{background:#fff!important;color:#111!important}.intro,.features,.stats,.backup-panel,.route-board,.layout,#trackForm,.no-print,.footer{display:none!important}main{max-width:100%;padding:0}.panel,.shipment{box-shadow:none!important;border:0!important;padding:0!important}#trackingPrintArea{display:block!important}.timeline{break-inside:avoid}.event{break-inside:avoid}}
+
+/* CargoTrack V6 — finition visuelle premium */
+:root{
+ --navy:#071a2b;--navy2:#103956;--blue:#1769e0;--cyan:#45d6df;
+ --bg:#f3f7fc;--ink:#102338;--muted:#63788d;--line:#dfe8f1;
+}
+body{
+ background:
+  radial-gradient(ellipse at 88% 0%,rgba(69,214,223,.13),transparent 30%),
+  radial-gradient(ellipse at 4% 12%,rgba(23,105,224,.08),transparent 26%),
+  #f3f7fc;
+ letter-spacing:-.01em;
+}
+header{
+ position:sticky;top:0;z-index:20;
+ background:rgba(7,26,43,.94);backdrop-filter:blur(16px);
+ border-bottom:1px solid #ffffff17;
+ padding-top:13px;padding-bottom:13px;
+}
+.brand{gap:13px}
+.logo{
+ width:50px;height:50px;border-radius:16px;
+ background:linear-gradient(145deg,#1b78ed,#38d5d8);
+ box-shadow:0 8px 24px #18a9db55,inset 0 1px 0 #ffffff66;
+ border:1px solid #ffffff45;
+}
+.brand h1{font-size:23px;font-weight:850;letter-spacing:-.8px}
+.brand p{letter-spacing:.01em}
+main{max-width:1240px;padding-bottom:70px}
+.intro{
+ min-height:245px;padding:clamp(25px,4vw,46px);
+ border:1px solid #ffffff26;
+ background:
+  radial-gradient(ellipse at 85% 15%,#31d2df36,transparent 30%),
+  radial-gradient(ellipse at 70% 100%,#2575d950,transparent 42%),
+  linear-gradient(120deg,#071a2b 0%,#0d3554 56%,#115274 100%);
+ box-shadow:0 24px 55px #09294728;
+}
+.intro h2{font-size:clamp(30px,4.5vw,43px);max-width:650px;line-height:1.12;letter-spacing:-1.5px}
+.intro p{font-size:15px;line-height:1.8;max-width:660px}
+.intro:after{content:"V6";font-size:190px;font-weight:950;letter-spacing:-18px;right:4%;top:10px;color:#ffffff0a;transform:rotate(-8deg)}
+.hero-actions{gap:10px}
+.intro .hero-actions button{padding:13px 17px;border-radius:13px}
+.intro #demoBtn{background:linear-gradient(100deg,#45d6df,#7ce9e9);color:#08273d;box-shadow:0 8px 24px #45d6df30}
+.panel,.stat,.feature{
+ border-color:#e2eaf3;box-shadow:0 9px 28px #102e4b08;
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.panel{border-radius:21px}
+.feature{border-radius:18px;padding:18px}
+.feature:hover{transform:translateY(-2px);box-shadow:0 13px 28px #102e4b0d;border-color:#c9dbea}
+.stats{gap:16px}
+.stat{padding:21px 22px;border-radius:20px}
+.stat:after{width:100px;height:100px;right:-25px;top:-25px;background:linear-gradient(135deg,#e7f2ff,#e5fbfb)}
+.stat strong{font-size:33px;letter-spacing:-1.2px}
+.stat span{font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+button{border-radius:13px}
+.primary{background:linear-gradient(105deg,#1769e0,#168bbd);box-shadow:0 8px 19px #1769e026}
+.secondary{border:1px solid #dce7f1;background:#f2f7fc;color:#174a70}
+input,select,textarea{border-radius:13px;background:#fbfdff;border-color:#d8e3ee}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px #1769e014}
+.shipment{border-radius:17px;padding:17px}
+.tracking{font-size:14px}
+.status{padding:6px 10px}
+.route-board{border:1px solid #ffffff20;box-shadow:0 20px 40px #0b1f3322;padding:24px}
+.route-canvas{background:
+ radial-gradient(ellipse at 18% 25%,#2a9eb74a,transparent 32%),
+ radial-gradient(ellipse at 78% 78%,#2b80d54a,transparent 36%),
+ #ffffff08}
+#smartTools{background:linear-gradient(145deg,#fff,#f8fbff);position:relative;overflow:hidden}
+#smartTools:before{content:"";position:absolute;right:-45px;top:-65px;width:180px;height:180px;border-radius:50%;background:#45d6df10;pointer-events:none}
+#smartTools>*{position:relative}
+#smartTools .feature{height:100%;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+#smartTools .feature button{margin-top:auto}
+#smartTools .feature small{display:block;color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
+#smartTools .feature .ficon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:#eaf6ff;font-size:23px}
+#accountPanel{background:linear-gradient(145deg,#fff,#f9fcff)}
+#accountPanel .count{background:#eaf7fb;color:#14556d}
+#features .feature{min-height:130px}
+.notice{border-radius:13px}
+.footer{padding:25px 15px;line-height:1.8}
+a:focus-visible,button:focus-visible{outline:3px solid #45d6df;outline-offset:3px}
+@media(max-width:800px){
+ header{position:relative}
+ .intro{min-height:0}
+ .intro:after{right:-8px;top:10px;font-size:130px}
+ .stats{gap:9px}
+ .stat{padding:15px 12px}
+ .stat strong{font-size:26px}
+ .route-board{padding:17px}
+}
+@media(max-width:430px){
+ .brand h1{font-size:21px}
+ .logo{width:45px;height:45px}
+ main{padding-left:12px;padding-right:12px}
+ .intro{padding:23px 19px}
+ .intro h2{font-size:29px;max-width:300px}
+ .intro p{font-size:13px;line-height:1.7}
+ .intro:after{font-size:100px;top:4px;right:0}
+ .intro .hero-actions{display:grid;grid-template-columns:1fr}
+ .intro .hero-actions button{width:100%}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stat span{font-size:9px;letter-spacing:.03em}
+ .stat strong{font-size:23px}
+ .panel{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+.access-footer{margin-top:28px;background:linear-gradient(115deg,#0b1f33,#123b5d);color:#fff;padding:22px 18px;text-align:center}
+.access-footer .access-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.access-footer p{margin:0;color:#d4e7f5;font-size:13px}
+.access-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#35d6c5;color:#082238!important;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:12px;box-shadow:0 5px 16px #0002}
+.access-link:focus,.access-link:hover{filter:brightness(1.06);transform:translateY(-1px)}
+@media(max-width:600px){.access-footer .access-inner{justify-content:center}.access-footer p{width:100%}}
+
+</style>
+<meta name="theme-color" content="#0b1f33">
+<meta name="description" content="CargoTrack 360 — suivi international et gestion commerciale">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CargoTrack V6">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo"><svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Logo CargoTrack V6"><rect width="512" height="512" rx="110" fill="#0b1f33"/><path d="M256 82 405 158 256 235 107 158Z" fill="#35d6c5"/><path d="M107 158 256 235 256 414 107 337Z" fill="#1d75d5"/><path d="M405 158 256 235 256 414 405 337Z" fill="#22c6d7"/><path d="M256 235V414" stroke="#fff" stroke-width="12" opacity=".8"/><path d="M181 120 331 198" stroke="#0b1f33" stroke-width="10" opacity=".55"/><text x="256" y="475" text-anchor="middle" font-family="Arial,sans-serif" font-size="45" font-weight="bold" fill="#fff">V6</text></svg></div><div><h1>CargoTrack V6</h1><p>Plateforme internationale de suivi des marchandises</p></div></div>
+ <nav class="navlinks" aria-label="Navigation principale"><a href="#clientTracking">Suivre un colis</a><a href="#shipmentForm">Espace entreprise</a><a href="#features">Fonctionnalités</a><a href="#caissepro">CaissePro 360</a></nav><div class="pill">CargoTrack 360 · Prototype combiné</div>
+</header>
+<main id="application">
+ <div class="intro"><div><h2>Le monde avance. Vos colis aussi.</h2><p>CargoTrack rassemble les étapes de transport de vos marchandises dans une interface claire, de la prise en charge jusqu’à la livraison.</p><div class="hero-actions"><button class="secondary" type="button" id="heroTrackBtn">Suivre mon colis</button><button class="secondary" type="button" id="heroCompanyBtn">Espace entreprise</button><button class="secondary" type="button" id="demoBtn">Charger la démonstration</button></div></div></div>
+  </div>
+
+<section class="panel" id="quickStart" style="margin:0 0 20px;background:linear-gradient(110deg,#ffffff,#f1fbff);border-color:#d9edf4">
+ <div class="listhead" style="align-items:center">
+  <div>
+   <h3>Votre centre de contrôle</h3>
+   <p class="sub" style="margin:4px 0 0">Essayez l’application en quelques secondes avec des colis d’exemple.</p>
+  </div>
+  <span class="count">DÉMARRAGE RAPIDE</span>
+ </div>
+ <div class="hero-actions" style="margin-top:13px">
+  <button class="primary" style="width:auto;margin-top:0" type="button" id="quickDemoBtn">✦ Lancer la démonstration</button>
+  <button class="secondary" type="button" id="quickCreateBtn">＋ Créer mon premier colis</button>
+  <button class="secondary" type="button" id="quickTrackBtn">⌕ Tester le suivi client</button>
+ </div>
+ <p class="meta" style="margin:12px 0 0">Les expéditions de démonstration sont fictives et servent uniquement à tester l’interface.</p>
+</section>
+
+ <section class="panel" id="accountPanel" style="margin:0 0 20px" aria-label="Profil de démonstration">
+  <div class="listhead"><div><h3>Mon espace CargoTrack</h3><p class="sub" style="margin:4px 0 0">Choisissez Client ou Entreprise et saisissez un mot de passe de démonstration.</p></div><span class="count" id="profileBadge">Visiteur</span></div>
+  <form id="profileForm">
+   <div class="grid2">
+    <div><label for="profileName">Nom affiché</label><input id="profileName" maxlength="80" placeholder="Ex. Awa Koné" autocomplete="name" required></div>
+    <div><label for="profileRole">Je suis</label><select id="profileRole"><option value="client">Client</option><option value="company">Entreprise de transport</option></select></div>
+   </div>
+   <div style="margin-top:12px"><label for="profilePassword">Mot de passe (8 caractères minimum)</label><div style="display:flex;gap:8px;align-items:center"><input id="profilePassword" type="password" minlength="8" autocomplete="new-password" placeholder="Choisissez un mot de passe" style="flex:1;min-width:0" required><button class="secondary" type="button" id="togglePasswordBtn" style="white-space:nowrap">Afficher</button></div></div>
+   <div class="hero-actions"><button class="primary" style="width:auto;margin-top:0" type="submit">Continuer comme client / entreprise</button><button class="secondary" type="button" id="clearProfileBtn">Quitter le profil</button></div>
+   <p class="meta" id="profileNotice" role="status" style="margin-top:10px">Important : le mot de passe sert uniquement à tester l'écran. Il n'est ni enregistré ni vérifié par un serveur. N'utilisez pas votre vrai mot de passe.</p>
+  </form>
+ </section>
+<section class="features" id="features"><article class="feature"><div class="ficon">🌍</div><strong>Un suivi international</strong><p>Consultez le trajet déclaré et les étapes publiées pour chaque expédition.</p></article><article class="feature"><div class="ficon">🚢 ✈️ 🚚</div><strong>Plusieurs transports</strong><p>Bateau, voilier, avion ou voiture/camion, selon les informations enregistrées.</p></article><article class="feature"><div class="ficon">🧾</div><strong>Un historique clair</strong><p>Retrouvez les dates, lieux et mises à jour disponibles pour un colis.</p></article></section>
+ <section class="stats">
+  <div class="stat"><span>Colis enregistrés</span><strong id="statTotal">0</strong></div>
+  <div class="stat"><span>En cours de route</span><strong id="statTransit">0</strong></div>
+  <div class="stat"><span>Livrées</span><strong id="statDelivered">0</strong></div>
+ </section>
+ <section class="panel backup-panel" aria-label="Outils de sauvegarde" style="margin:0 0 18px">
+  <div class="listhead"><div><h3>Outils de sauvegarde</h3><p class="sub" style="margin:4px 0 0">Gardez une copie de vos expéditions sur votre téléphone.</p></div><span class="count">V6</span></div>
+  <div class="hero-actions" style="margin-top:12px"><button class="secondary" type="button" id="exportBtn">Exporter les colis</button><button class="secondary" type="button" id="importBtn">Importer une sauvegarde</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
+  <p class="notice" id="backupNotice" role="status" style="display:none;margin-top:10px"></p>
+ </section>
+ <section class="panel" style="margin:0 0 18px" aria-label="Conseils de suivi">
+  <div class="listhead"><div><h3>Centre de suivi</h3><p class="sub" style="margin:4px 0 0">Les actions essentielles pour gérer les expéditions.</p></div><span class="count">V6</span></div>
+  <div class="features" style="margin-top:12px">
+   <div class="feature"><span class="emoji">🔎</span><strong>Retrouver un colis</strong><p>Utilisez son numéro de suivi dans la recherche client.</p></div>
+   <div class="feature"><span class="emoji">🧭</span><strong>Mettre à jour le trajet</strong><p>Ajoutez chaque lieu visité et son statut depuis l'espace entreprise.</p></div>
+   <div class="feature"><span class="emoji">💾</span><strong>Protéger ses données</strong><p>Exportez régulièrement une sauvegarde de vos colis.</p></div>
+  </div>
+  <p class="notice" style="display:block;margin-top:12px">Mode prototype : les données sont enregistrées dans ce navigateur. Aucun GPS ni synchronisation entre appareils n'est activé.</p>
+ </section>
+
+<section class="panel" id="smartTools" style="margin:18px 0" aria-label="Fonctionnalités intelligentes">
+ <h3>✨ CargoTrack Intelligence</h3>
+ <p class="sub">Des outils pratiques inspirés des applications modernes de suivi. Les résultats reposent sur les données saisies, pas sur une connexion aux transporteurs.</p>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+  <article class="feature"><div class="ficon">🔔</div><strong>Alertes de livraison</strong><p>Autorisez les notifications prises en charge par votre navigateur.</p><button class="secondary" type="button" id="enableNotificationsBtn">Activer les notifications</button><small id="notificationNotice" aria-live="polite"></small></article>
+  <article class="feature"><div class="ficon">🧠</div><strong>Diagnostic intelligent</strong><p>Repérez les colis en retard ou dont les informations sont incomplètes.</p><button class="secondary" type="button" id="analyzeShipmentsBtn">Analyser mes colis</button><div id="smartAnalysis" aria-live="polite"></div></article>
+  <article class="feature"><div class="ficon">📤</div><strong>Partager un suivi</strong><p>Partagez les informations d’un colis avec le menu de partage du téléphone ou copiez-les.</p><label for="shareShipmentSelect">Choisir un colis</label><select id="shareShipmentSelect"><option value="">Choisir un colis…</option></select><button class="secondary" type="button" id="shareShipmentBtn">Partager le suivi</button><small id="shareNotice" aria-live="polite"></small></article>
+ </div>
+</section>
+
+<section class="panel" id="gpsPanel" style="margin:0 0 20px">
+ <div class="listhead" style="align-items:center">
+  <div><h3>📍 GPS & carte</h3><p class="sub" style="margin:5px 0 0">Localisez l’appareil utilisé et ouvrez les itinéraires sur une carte réelle.</p></div>
+  <span class="count">GPS APPAREIL</span>
+ </div>
+ <div class="grid2" style="margin-top:14px">
+  <div style="padding:16px;border:1px solid var(--line,#dfe8f1);border-radius:16px;background:#f8fbff">
+   <strong>Position actuelle de cet appareil</strong>
+   <p id="gpsStatus" aria-live="polite" class="sub">Le GPS n’est pas encore activé. Autorisez l’accès à la position pour essayer.</p>
+   <div id="gpsCoordinates" style="font-weight:700;overflow-wrap:anywhere;margin:8px 0">Coordonnées non disponibles</div>
+   <div class="hero-actions"><button class="primary" type="button" id="getGpsBtn" style="width:auto;margin-top:0">Activer / actualiser le GPS</button><button class="secondary" type="button" id="openGpsMapBtn" disabled>Voir sur Google Maps</button></div>
+   <p class="meta" style="margin-top:10px">Le navigateur demandera votre autorisation. La géolocalisation nécessite généralement HTTPS ou un contexte local sécurisé.</p>
+  </div>
+  <div style="padding:16px;border:1px solid var(--line,#dfe8f1);border-radius:16px;background:#f8fbff">
+   <strong>Itinéraire d’un colis</strong>
+   <p class="sub">Préparez un itinéraire entre les lieux renseignés pour l’expédition sélectionnée.</p>
+   <label for="gpsShipmentSelect">Colis</label><select id="gpsShipmentSelect"><option value="">Choisir un colis…</option></select>
+   <button class="secondary" type="button" id="openShipmentMapBtn">Ouvrir l’itinéraire sur Google Maps</button>
+   <p id="shipmentMapNotice" class="meta" aria-live="polite" style="margin-top:9px">La carte montre un itinéraire géographique, pas la position en direct du colis.</p>
+  </div>
+ </div>
+</section>
+
+ <section class="route-board" id="routeBoard" aria-label="Visualisation schématique du trajet">
+  <div class="route-board-head"><div><h3>Visualisation du trajet</h3><p>Vue schématique basée sur les étapes publiées — pas une position GPS en direct.</p></div><select id="routeShipmentSelect" aria-label="Choisir un colis pour visualiser son trajet"><option value="">Aucun colis sélectionné</option></select></div>
+  <div id="routeView"><div class="route-empty">Créez un colis ou chargez la démonstration pour visualiser son parcours.</div></div>
+ </section>
+ <div class="layout">
+  <section class="panel section-anchor" id="companyPanel">
+   <h3>Enregistrer un colis</h3><p class="sub">Les champs marqués d'un astérisque sont obligatoires.</p>
+   <form id="shipmentForm">
+    <label for="company">Entreprise expéditrice *</label><input id="company" required placeholder="Ex. Global Logistics">
+    <div class="grid2"><div><label for="recipient">Nom du destinataire *</label><input id="recipient" required placeholder="Nom du client"></div><div><label for="email">E-mail du client</label><input id="email" type="email" placeholder="client@exemple.com"></div></div>
+    <label for="description">Description de la marchandise *</label><input id="description" required placeholder="Ex. Pièces détachées, vêtements…">
+    <label>Moyen de transport initial *</label>
+    <div class="modes">
+      <div class="mode"><input type="radio" name="mode" id="bateau" value="Bateau" checked><label for="bateau"><span class="emoji">🚢</span>Bateau</label></div>
+      <div class="mode"><input type="radio" name="mode" id="voilier" value="Voilier"><label for="voilier"><span class="emoji">⛵</span>Voilier</label></div>
+      <div class="mode"><input type="radio" name="mode" id="avion" value="Avion"><label for="avion"><span class="emoji">✈️</span>Avion</label></div>
+      <div class="mode"><input type="radio" name="mode" id="voiture" value="Voiture"><label for="voiture"><span class="emoji">🚚</span>Voiture / camion</label></div>
+    </div>
+    <div class="grid2"><div><label for="origin">Lieu de départ *</label><input id="origin" required placeholder="Ville, pays"></div><div><label for="destination">Destination *</label><input id="destination" required placeholder="Ville, pays"></div></div>
+    <div class="grid2"><div><label for="status">Statut initial</label><select id="status"><option>En préparation</option><option>En transit</option><option>Retardé</option><option>Livré</option></select></div><div><label for="eta">Arrivée estimée</label><input id="eta" type="date"></div></div>
+    <label for="firstEvent">Première étape *</label><input id="firstEvent" required placeholder="Ex. Colis pris en charge à l'entrepôt">
+    <label for="firstPlace">Lieu de l'étape *</label><input id="firstPlace" required placeholder="Ville, port, aéroport ou adresse">
+    <button class="primary" type="submit">＋ Créer l'expédition</button>
+    <div class="notice" id="createdNotice" role="status"></div>
+   </form>
+  </section>
+  <section class="panel">
+   <div class="listhead"><div><h3>Expéditions récentes</h3><p class="sub" style="margin:4px 0 0">Recherchez un colis ou publiez une étape.</p></div><span class="count" id="listCount">0 colis</span></div>
+   <div class="tools"><input id="shipmentSearch" type="search" placeholder="Rechercher numéro, client, ville…" aria-label="Rechercher une expédition"><select id="statusFilter" aria-label="Filtrer par statut"><option value="Tous">Tous les statuts</option><option>En préparation</option><option>En transit</option><option>Retardé</option><option>Livré</option></select></div>
+   <div id="shipments" class="shipments"><div class="empty">Aucun colis pour le moment.<br>Créez une expédition ou chargez l'exemple.</div></div>
+   <div id="eventPanel" style="display:none;margin-top:22px;padding-top:19px;border-top:1px solid var(--line)">
+    <h3>Publier une étape</h3><p class="sub" id="selectedLabel">Pour l'expédition sélectionnée</p>
+    <form id="eventForm">
+     <label for="eventName">Événement *</label><input id="eventName" required placeholder="Ex. Embarquement confirmé">
+     <div class="grid2"><div><label for="eventLocation">Lieu *</label><input id="eventLocation" required placeholder="Port, ville, pays"></div><div><label for="eventMode">Moyen de transport</label><select id="eventMode"><option>Bateau</option><option>Voilier</option><option>Avion</option><option>Voiture</option></select></div></div>
+     <div class="grid2"><div><label for="eventStatus">Nouveau statut</label><select id="eventStatus"><option>En préparation</option><option>En transit</option><option>Retardé</option><option>Livré</option></select></div><div><label for="eventDate">Date et heure *</label><input id="eventDate" type="datetime-local" required></div></div>
+     <label for="eventNotes">Note (facultatif)</label><textarea id="eventNotes" placeholder="Informations utiles pour le client"></textarea>
+     <button class="primary" type="submit">Publier l'étape</button>
+    </form>
+   </div>
+  </section>
+ </div>
+ <section class="panel section-anchor" style="margin-top:18px" id="clientTracking">
+  <h3>Suivre un colis — Espace client</h3>
+  <p class="sub">Saisissez le numéro communiqué par l'entreprise pour consulter les étapes publiées, puis imprimer ou partager les informations de suivi.</p>
+  <form id="trackForm"><label for="trackNumber">Numéro de suivi</label><input id="trackNumber" required placeholder="Ex. CT-2026-008521"><button class="primary" type="submit">Rechercher mon colis</button></form>
+  <div id="trackResult" style="margin-top:16px"></div>
+ </section>
+ <p class="footer">CargoTrack V6 · Prototype de démonstration. Les données sont conservées dans ce navigateur uniquement. GPS de l’appareil disponible avec autorisation ; la position réelle des colis, le serveur partagé et les connexions aux transporteurs ne sont pas encore intégrés.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$("heroTrackBtn").addEventListener("click",()=>$("clientTracking").scrollIntoView({behavior:"smooth",block:"start"}));
+$("heroCompanyBtn").addEventListener("click",()=>$("companyPanel").scrollIntoView({behavior:"smooth",block:"start"}));
+let shipments=[]; try { shipments=JSON.parse(localStorage.getItem("cargotrack_shipments_v3")||"[]"); } catch(e) { shipments=[]; } let selectedId=null; let searchText=""; let statusFilter="Tous";
+function saveShipments(){try{localStorage.setItem("cargotrack_shipments_v3",JSON.stringify(shipments));}catch(e){}}
+const modes={Bateau:"🚢",Voilier:"⛵",Avion:"✈️",Voiture:"🚚"};
+function makeId(){return "CT-"+new Date().getFullYear()+"-"+Math.random().toString(10).slice(2,8).padStart(6,"0")}
+function fmt(date){if(!date)return "Date non précisée";const d=new Date(date);return isNaN(d)?date:d.toLocaleString("fr-FR",{dateStyle:"medium",timeStyle:"short"})}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateRouteView(){
+ refreshGpsShipmentOptions();
+ const select=$("routeShipmentSelect");
+ const previous=select.value;
+ select.innerHTML='<option value="">Choisir un colis…</option>'+shipments.map(s=>'<option value="'+escapeHtml(s.id)+'">'+escapeHtml(s.id)+' — '+escapeHtml(s.origin)+' → '+escapeHtml(s.destination)+'</option>').join('');
+ const chosen=shipments.find(s=>s.id===(previous||selectedId)) || shipments[0];
+ if(chosen) select.value=chosen.id;
+ if(!chosen){$("routeView").innerHTML='<div class="route-empty">Créez un colis ou chargez la démonstration pour visualiser son parcours.</div>';return;}
+ const pct=chosen.status==='Livré'?100:chosen.status==='En transit'?62:chosen.status==='Retardé'?48:18;
+ const icon=modes[chosen.mode]||'📦';
+ const latest=(chosen.events||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date))[0];
+ $("routeView").innerHTML='<div class="route-canvas"><svg class="route-svg" viewBox="0 0 700 170" role="img" aria-label="Trajet schématique de '+escapeHtml(chosen.origin)+' à '+escapeHtml(chosen.destination)+'"><defs><linearGradient id="routeGrad" x1="0" x2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient></defs><path d="M55 104 C145 10 230 158 325 78 S500 18 645 83" fill="none" stroke="#ffffff35" stroke-width="3" stroke-dasharray="7 9"/><path d="M55 104 C145 10 230 158 325 78 S500 18 645 83" fill="none" stroke="url(#routeGrad)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="'+pct+' 100"/><circle cx="55" cy="104" r="9" fill="#67e8f9" stroke="#fff" stroke-width="3"/><circle cx="645" cy="83" r="9" fill="#60a5fa" stroke="#fff" stroke-width="3"/><g transform="translate('+Math.max(90,Math.min(590,55+(590*pct/100)))+' '+(104-25*Math.sin(Math.PI*pct/100)) +')"><circle r="18" fill="#ffffff" fill-opacity=".15"/><circle r="13" fill="#fff"/><text x="0" y="5" text-anchor="middle" font-size="16">'+icon+'</text></g><g fill="#d8eefb" opacity=".5"><circle cx="140" cy="42" r="2"/><circle cx="208" cy="120" r="3"/><circle cx="390" cy="40" r="2"/><circle cx="490" cy="112" r="3"/><circle cx="565" cy="42" r="2"/></g></svg><div class="route-labels"><div><strong>'+escapeHtml(chosen.origin)+'</strong><small>Départ</small></div><div style="text-align:center"><strong>'+pct+'%</strong><small>progression illustrative</small></div><div><strong>'+escapeHtml(chosen.destination)+'</strong><small>Destination</small></div></div></div><div class="route-summary"><span class="route-chip">'+icon+' '+escapeHtml(chosen.mode)+'</span><span class="route-chip">Statut : '+escapeHtml(chosen.status)+'</span><span class="route-chip">'+(chosen.events||[]).length+' étape(s) publiée(s)</span></div><p class="route-note">Dernière mise à jour : '+(latest?escapeHtml(latest.name)+' · '+escapeHtml(latest.location)+' · '+fmt(latest.date):'aucune étape')+'. Le tracé et le pourcentage sont illustratifs, pas une estimation géographique réelle.</p>';
+}
+$("routeShipmentSelect").addEventListener("change",e=>{const s=shipments.find(x=>x.id===e.target.value);if(s){selectedId=s.id;updateRouteView();}});
+function render(){
+ saveShipments();
+ $("statTotal").textContent=shipments.length;
+ $("statTransit").textContent=shipments.filter(s=>s.status==="En transit"||s.status==="Retardé").length;
+ $("statDelivered").textContent=shipments.filter(s=>s.status==="Livré").length;
+ $("listCount").textContent=shipments.length+" colis";
+ const visibleShipments=shipments.filter(s=>{const hay=[s.id,s.company,s.recipient,s.origin,s.destination,s.description].join(" ").toLowerCase();return hay.includes(searchText)&& (statusFilter==="Tous"||s.status===statusFilter)});
+ updateRouteView();
+ if(!shipments.length){$("shipments").innerHTML='<div class="empty">Aucun colis pour le moment.<br>Créez une expédition ou chargez l’exemple.</div>';$("eventPanel").style.display="none";return}
+ if(!visibleShipments.length){$("shipments").innerHTML='<div class="empty">Aucun résultat. Essayez un autre mot ou filtre.</div>';return}
+ $("shipments").innerHTML=visibleShipments.map(s=>`<article class="shipment">
+  <div class="shiptop"><div><div class="tracking">${escapeHtml(s.id)}</div><div class="meta">${escapeHtml(s.company)} · ${escapeHtml(s.recipient)}</div></div><div class="mini-actions"><button class="copybtn" onclick="copyTracking('${s.id}')">Copier n°</button><button class="secondary inlinebtn" onclick="selectShipment('${s.id}')">＋ Étape</button><button class="danger" onclick="deleteShipment('${s.id}')">Supprimer</button></div></div>
+  <div class="status">${escapeHtml(s.status)}</div>
+  <div class="route">${escapeHtml(s.origin)} → ${escapeHtml(s.destination)}</div>
+  <div class="meta">${modes[s.mode]||"📦"} ${escapeHtml(s.mode)} · ${escapeHtml(s.description)}${s.eta?" · Arrivée estimée : "+escapeHtml(s.eta):""}</div>
+  <div class="timeline">${s.events.slice().reverse().slice(0,3).map(e=>`<div class="event"><strong>${escapeHtml(e.name)}</strong><small>${escapeHtml(e.location)} · ${fmt(e.date)}</small><span class="evmode">${modes[e.mode]||"📦"} ${escapeHtml(e.mode)}${e.notes?" · "+escapeHtml(e.notes):""}</span></div>`).join("")}</div>
+ </article>`).join("");
+ if(selectedId)selectShipment(selectedId,true);
+}
+function deleteShipment(id){
+ const s=shipments.find(x=>x.id===id); if(!s)return;
+ if(!confirm("Supprimer l’expédition "+id+" et son historique ? Cette action est irréversible dans ce navigateur."))return;
+ shipments=shipments.filter(x=>x.id!==id);
+ if(selectedId===id)selectedId=shipments[0]?.id||null;
+ $("trackResult").innerHTML="";
+ render();
+}
+async function copyTracking(id){try{await navigator.clipboard.writeText(id);alert("Numéro de suivi copié : "+id)}catch(e){prompt("Copiez le numéro de suivi :",id)}}
+$("shipmentSearch").addEventListener("input",e=>{searchText=e.target.value.trim().toLowerCase();render()});
+$("statusFilter").addEventListener("change",e=>{statusFilter=e.target.value;render()});
+function selectShipment(id,quiet=false){selectedId=id;updateRouteView();const s=shipments.find(x=>x.id===id);if(!s)return;$("eventPanel").style.display="block";$("selectedLabel").textContent="Expédition "+s.id+" · "+s.recipient;$("eventMode").value=s.mode;$("eventStatus").value=s.status;$("eventDate").value=new Date().toISOString().slice(0,16);if(!quiet)$("eventPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+$("shipmentForm").addEventListener("submit",e=>{
+ e.preventDefault();const mode=document.querySelector('input[name="mode"]:checked').value;
+ const s={id:makeId(),company:$("company").value.trim(),recipient:$("recipient").value.trim(),email:$("email").value.trim(),description:$("description").value.trim(),mode,origin:$("origin").value.trim(),destination:$("destination").value.trim(),status:$("status").value,eta:$("eta").value,events:[{name:$("firstEvent").value.trim(),location:$("firstPlace").value.trim(),mode,date:new Date().toISOString(),notes:""}]};
+ shipments.unshift(s);selectedId=s.id;render();selectShipment(s.id,true);$("createdNotice").style.display="block";$("createdNotice").textContent="Expédition créée. Numéro de suivi : "+s.id+" (démo locale).";$("shipmentForm").reset();$("bateau").checked=true;
+});
+$("eventForm").addEventListener("submit",e=>{e.preventDefault();const s=shipments.find(x=>x.id===selectedId);if(!s)return;s.events.push({name:$("eventName").value.trim(),location:$("eventLocation").value.trim(),mode:$("eventMode").value,date:$("eventDate").value,notes:$("eventNotes").value.trim()});s.status=$("eventStatus").value;render();selectShipment(s.id,true);$("eventForm").reset();$("eventDate").value=new Date().toISOString().slice(0,16);$("eventMode").value=s.mode;$("eventStatus").value=s.status;});
+$("demoBtn").addEventListener("click",()=>{if(!shipments.some(s=>s.id==="CT-2026-008521"))shipments.unshift({id:"CT-2026-008521",company:"Global Logistics Demo",recipient:"Client Démonstration",email:"",description:"Marchandise générale",mode:"Bateau",origin:"Abidjan, Côte d’Ivoire",destination:"Marseille, France",status:"En transit",eta:"",events:[{name:"Colis pris en charge",location:"Abidjan, Côte d’Ivoire",mode:"Voiture",date:new Date(Date.now()-86400000).toISOString(),notes:"Événement fictif"},{name:"Chargement au port",location:"Port d’Abidjan",mode:"Bateau",date:new Date().toISOString(),notes:"Données de démonstration"}]});render();});
+function printTracking(){window.print();}
+async function shareTracking(id){const s=shipments.find(x=>x.id===id);if(!s)return;const text="CargoTrack — suivi "+s.id+"\nStatut : "+s.status+"\nTrajet : "+s.origin+" → "+s.destination+"\nEntreprise : "+s.company+"\nDernière étape : "+((s.events||[]).slice(-1)[0]?.name||"Aucune étape publiée")+"\nNote : prototype local, suivi en ligne non disponible.";try{if(navigator.share){await navigator.share({title:"Suivi CargoTrack "+s.id,text});}else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert("Résumé du suivi copié.");}else{prompt("Copiez le résumé du suivi :",text);}}catch(e){}}
+$("trackForm").addEventListener("submit",e=>{e.preventDefault();const id=$("trackNumber").value.trim().toUpperCase();const s=shipments.find(x=>x.id.toUpperCase()===id);const out=$("trackResult");if(!s){out.innerHTML='<div class="empty">Aucun colis trouvé avec ce numéro dans cette démonstration. Vérifiez le numéro ou créez/chargez un colis dans l’espace entreprise.</div>';return;}out.innerHTML=`<article class="shipment" id="trackingPrintArea"><div class="tracking">${escapeHtml(s.id)}</div><div class="status">${escapeHtml(s.status)}</div><div class="route">${escapeHtml(s.origin)} → ${escapeHtml(s.destination)}</div><div class="meta">Entreprise : ${escapeHtml(s.company)} · Destinataire : ${escapeHtml(s.recipient)}</div><div class="meta">Transport : ${modes[s.mode]||"📦"} ${escapeHtml(s.mode)}${s.eta?" · Arrivée estimée : "+escapeHtml(s.eta):""}</div><h4>Historique du trajet</h4><div class="timeline">${s.events.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).map(ev=>`<div class="event"><strong>${escapeHtml(ev.name)}</strong><small>${escapeHtml(ev.location)} · ${fmt(ev.date)}</small><span class="evmode">${modes[ev.mode]||"📦"} ${escapeHtml(ev.mode)}${ev.notes?" · "+escapeHtml(ev.notes):""}</span></div>`).join("")}</div><div class="hero-actions no-print" style="margin-top:14px"><button class="primary" type="button" onclick="printTracking()">Imprimer la fiche</button><button class="secondary" type="button" onclick="shareTracking('${s.id}')">Partager le suivi</button></div><p class="meta no-print" style="margin-top:10px">Le partage transmet le numéro et le trajet affiché. Les données restent locales à ce prototype.</p></article>`;});
+$("exportBtn").addEventListener("click",()=>{
+ const payload={app:"CargoTrack V6",version:6,exportedAt:new Date().toISOString(),shipments};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download="cargotrack-sauvegarde-"+new Date().toISOString().slice(0,10)+".json";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ const n=$("backupNotice");n.style.display="block";n.textContent="Sauvegarde préparée. Conservez ce fichier en lieu sûr.";
+});
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;const n=$("backupNotice");n.style.display="block";
+ try{const data=JSON.parse(await file.text());const list=Array.isArray(data)?data:data.shipments;
+  if(!Array.isArray(list)||list.some(s=>!s||typeof s.id!=="string"||typeof s.origin!=="string"||typeof s.destination!=="string"||!Array.isArray(s.events)))throw new Error("format");
+  if(!confirm("Importer "+list.length+" colis ? Cette action remplacera les données locales actuelles.")){e.target.value="";return;}
+  shipments=list;selectedId=shipments[0]?.id||null;render();n.textContent="Importation terminée : "+shipments.length+" colis chargés dans ce navigateur.";
+ }catch(err){n.textContent="Impossible d’importer ce fichier. Choisissez une sauvegarde CargoTrack valide.";}e.target.value="";
+});
+
+function loadDemoProfile(){try{return JSON.parse(localStorage.getItem("cargotrack_demo_profile")||"null")}catch(e){return null}}
+function showDemoProfile(profile){const badge=document.getElementById("profileBadge"),notice=document.getElementById("profileNotice");if(profile){badge.textContent=profile.role==="company"?"Entreprise":"Client";document.getElementById("profileName").value=profile.name;document.getElementById("profileRole").value=profile.role;notice.textContent="Profil de démonstration actif : "+profile.name+" · "+(profile.role==="company"?"Entreprise de transport":"Client")+". Aucune authentification réelle n'est utilisée.";}else{badge.textContent="Visiteur";document.getElementById("profileName").value="";notice.textContent="Aucun profil actif. Ce formulaire active un profil de démonstration, pas un compte sécurisé."}}
+document.getElementById("profileForm").addEventListener("submit",e=>{e.preventDefault();const password=document.getElementById("profilePassword").value;if(password.length<8){document.getElementById("profileNotice").textContent="Choisissez un mot de passe de démonstration d'au moins 8 caractères.";return;}const profile={name:document.getElementById("profileName").value.trim(),role:document.getElementById("profileRole").value};if(!profile.name)return;try{localStorage.setItem("cargotrack_demo_profile",JSON.stringify(profile));showDemoProfile(profile);document.getElementById("profilePassword").value="";document.getElementById("profileNotice").textContent="Profil de démonstration activé. Le mot de passe n'a pas été enregistré : une authentification sécurisée sera ajoutée dans une prochaine version."}catch(err){document.getElementById("profileNotice").textContent="Stockage local indisponible dans ce navigateur. Le profil n'a pas été conservé."}});
+document.getElementById("togglePasswordBtn").addEventListener("click",()=>{const input=document.getElementById("profilePassword"),btn=document.getElementById("togglePasswordBtn");const show=input.type==="password";input.type=show?"text":"password";btn.textContent=show?"Masquer":"Afficher"});
+document.getElementById("clearProfileBtn").addEventListener("click",()=>{try{localStorage.removeItem("cargotrack_demo_profile")}catch(e){}document.getElementById("profilePassword").value="";showDemoProfile(null)});
+showDemoProfile(loadDemoProfile());
+
+render();
+$("eventDate").value=new Date().toISOString().slice(0,16);
+
+// Outils intelligents locaux CargoTrack V6
+function refreshShareOptions(){const sel=document.getElementById("shareShipmentSelect");if(!sel)return;const old=sel.value;sel.innerHTML='<option value="">Choisir un colis…</option>'+shipments.map(s=>'<option value="'+escapeHtml(s.id)+'">'+escapeHtml(s.id)+' — '+escapeHtml(s.origin)+' → '+escapeHtml(s.destination)+'</option>').join('');if(shipments.some(s=>s.id===old))sel.value=old;else if(selectedId&&shipments.some(s=>s.id===selectedId))sel.value=selectedId;}
+const originalRender=render; render=function(){originalRender();refreshShareOptions();};
+document.getElementById("enableNotificationsBtn")?.addEventListener("click",async()=>{const out=document.getElementById("notificationNotice");if(!( "Notification" in window)){out.textContent="Notifications non prises en charge par ce navigateur.";return;}try{const permission=await Notification.requestPermission();out.textContent=permission==="granted"?"Notifications autorisées sur cet appareil.":"Autorisation non accordée.";if(permission==="granted")new Notification("CargoTrack V6",{body:"Les notifications sont autorisées. Les mises à jour automatiques nécessitent une source de suivi connectée."});}catch(e){out.textContent="Impossible d’activer les notifications ici.";}});
+document.getElementById("analyzeShipmentsBtn")?.addEventListener("click",()=>{const out=document.getElementById("smartAnalysis");if(!shipments.length){out.innerHTML="<p>Ajoutez un colis pour lancer l’analyse.</p>";return;}const issues=shipments.filter(s=>s.status==="Retardé"||!(s.events||[]).length||(s.status!=="Livré"&&!s.eta));const delivered=shipments.filter(s=>s.status==="Livré").length;out.innerHTML="<p><strong>"+shipments.length+" colis analysés</strong></p><p>"+delivered+" livré(s) · "+issues.length+" à vérifier</p>"+(issues.length?'<ul>'+issues.slice(0,5).map(s=>'<li>'+escapeHtml(s.id)+': '+(s.status==="Retardé"?"statut retardé":!(s.events||[]).length?"aucune étape publiée":"date d’arrivée non renseignée")+'</li>').join('')+'</ul>':"<p>Aucun point de vigilance détecté selon les données saisies.</p>")+"<small>Analyse indicative, sans prédiction réelle de transport.</small>";});
+document.getElementById("shareShipmentBtn")?.addEventListener("click",async()=>{const out=document.getElementById("shareNotice"),s=shipments.find(x=>x.id===document.getElementById("shareShipmentSelect").value);if(!s){out.textContent="Sélectionnez d’abord un colis.";return;}const latest=(s.events||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date))[0];const text="CargoTrack V6 — Suivi du colis "+s.id+"\nTrajet : "+s.origin+" → "+s.destination+"\nStatut : "+s.status+"\nTransporteur : "+(s.company||"non précisé")+"\nArrivée estimée : "+(s.eta||"non renseignée")+"\nDernière étape : "+(latest?latest.name+" — "+latest.location:"aucune étape publiée")+"\n\nInformations saisies dans CargoTrack V6.";try{if(navigator.share){await navigator.share({title:"Suivi "+s.id,text});out.textContent="Fenêtre de partage ouverte.";}else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);out.textContent="Informations copiées.";}else{window.prompt("Copiez les informations du suivi :",text);out.textContent="Copiez le texte affiché.";}}catch(e){if(e.name!=="AbortError")out.textContent="Le partage n’a pas pu être lancé.";}});
+
+
+// Raccourcis de démarrage — le bouton réutilise le scénario de démonstration existant.
+document.getElementById("quickDemoBtn")?.addEventListener("click",()=>{
+ const demo=document.getElementById("demoBtn");
+ if(demo) demo.click();
+ setTimeout(()=>document.getElementById("routeBoard")?.scrollIntoView({behavior:"smooth",block:"start"}),80);
+});
+document.getElementById("quickCreateBtn")?.addEventListener("click",()=>{
+ document.getElementById("companyPanel")?.scrollIntoView({behavior:"smooth",block:"start"});
+ setTimeout(()=>document.getElementById("company")?.focus({preventScroll:true}),350);
+});
+document.getElementById("quickTrackBtn")?.addEventListener("click",()=>{
+ const demo=document.getElementById("demoBtn");
+ if(demo && !document.getElementById("statTotal")?.textContent.trim().match(/[1-9]/)) demo.click();
+ document.getElementById("clientTracking")?.scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+
+// GPS de l’appareil et itinéraire cartographique (sans prétendre localiser le colis en direct).
+let cargoDevicePosition = null;
+function refreshGpsShipmentOptions(){
+ const select=$("gpsShipmentSelect"); if(!select)return;
+ const previous=select.value;
+ select.innerHTML='<option value="">Choisir un colis…</option>'+shipments.map(s=>'<option value="'+escapeHtml(s.id)+'">'+escapeHtml(s.id)+' — '+escapeHtml(s.origin)+' → '+escapeHtml(s.destination)+'</option>').join('');
+ if(shipments.some(s=>s.id===previous))select.value=previous;
+ else if(selectedId&&shipments.some(s=>s.id===selectedId))select.value=selectedId;
+ else if(shipments.length)select.value=shipments[0].id;
+}
+function requestCargoGps(){
+ const status=$("gpsStatus"),coords=$("gpsCoordinates"),mapBtn=$("openGpsMapBtn");
+ if(!navigator.geolocation){status.textContent="La géolocalisation n’est pas prise en charge par ce navigateur.";return;}
+ status.textContent="Demande de position en cours…";
+ navigator.geolocation.getCurrentPosition(pos=>{
+  cargoDevicePosition={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy};
+  coords.textContent=cargoDevicePosition.lat.toFixed(6)+", "+cargoDevicePosition.lon.toFixed(6)+" · précision estimée ±"+Math.round(cargoDevicePosition.accuracy)+" m";
+  status.textContent="Position obtenue pour cet appareil à "+new Date(pos.timestamp).toLocaleTimeString("fr-FR")+".";
+  mapBtn.disabled=false;
+ },err=>{
+  const messages={1:"Autorisation refusée. Autorisez la position dans les réglages du navigateur.",2:"Position indisponible. Vérifiez le GPS et la connexion.",3:"La demande a expiré. Réessayez dans un endroit mieux couvert."};
+  status.textContent=messages[err.code]||"Impossible d’obtenir la position.";
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:10000});
+}
+$("getGpsBtn")?.addEventListener("click",requestCargoGps);
+$("openGpsMapBtn")?.addEventListener("click",()=>{
+ if(!cargoDevicePosition)return;
+ window.open("https://www.google.com/maps?q="+cargoDevicePosition.lat+","+cargoDevicePosition.lon,"_blank","noopener,noreferrer");
+});
+$("openShipmentMapBtn")?.addEventListener("click",()=>{
+ const s=shipments.find(x=>x.id===$("gpsShipmentSelect").value);
+ const notice=$("shipmentMapNotice");
+ if(!s){notice.textContent="Sélectionnez d’abord un colis.";return;}
+ if(!s.origin||!s.destination){notice.textContent="Renseignez les lieux de départ et d’arrivée dans la fiche du colis.";return;}
+ const url="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(s.origin)+"&destination="+encodeURIComponent(s.destination);
+ window.open(url,"_blank","noopener,noreferrer");
+ notice.textContent="Itinéraire ouvert dans Google Maps. Il s’agit d’un itinéraire entre les lieux saisis, pas du suivi GPS réel du colis.";
+});
+
+</script>
+
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Service worker non activé:", err)));
+}
+</script>
+
+<section class="panel" id="caissepro" style="margin:24px 0" aria-label="CAISSEPRO 360">
+ <div class="listhead"><div><h2 style="margin:0">CAISSEPRO 360</h2><p class="sub" style="margin:4px 0 0">Gestion simple des ventes, dépenses et clients — module de démonstration.</p></div><span class="count">MODULE BÊTA</span></div>
+ <div class="stats" style="margin-top:18px">
+  <div class="stat"><span>Chiffre d’affaires enregistré</span><strong id="cpRevenue">0 FCFA</strong></div>
+  <div class="stat"><span>Dépenses enregistrées</span><strong id="cpExpenses">0 FCFA</strong></div>
+  <div class="stat"><span>Solde estimé</span><strong id="cpBalance">0 FCFA</strong></div>
+ </div>
+ <div class="layout">
+  <div class="panel"><h3>Enregistrer une opération</h3><p class="sub">Les données sont conservées dans le navigateur de cet appareil.</p>
+   <form id="cpForm"><label for="cpType">Type d’opération</label><select id="cpType"><option value="sale">Vente / recette</option><option value="expense">Dépense</option></select>
+   <label for="cpLabel">Libellé</label><input id="cpLabel" maxlength="100" placeholder="Ex. Livraison / achat de fournitures" required>
+   <label for="cpAmount">Montant (FCFA)</label><input id="cpAmount" type="number" min="1" step="1" placeholder="25000" required>
+   <button class="primary" type="submit">Enregistrer l’opération</button><p class="notice" id="cpNotice" role="status"></p></form>
+  </div>
+  <div class="panel"><div class="listhead"><h3>Historique</h3><button class="danger" id="cpClear" type="button">Effacer les données</button></div><div id="cpList" class="shipments"><div class="empty">Aucune opération enregistrée.</div></div></div>
+ </div>
+ <p class="meta" style="margin-top:14px">Limite du prototype : pas encore de comptes multi-utilisateurs, synchronisation serveur, facturation légale ni connexion à un prestataire de paiement. Ne saisis pas de données sensibles ou réelles de clients.</p>
+</section>
+<script>
+(()=>{
+ const key='cargotrack360_caissepro_demo_v1'; let rows=[];
+ try{rows=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(rows))rows=[];}catch(e){rows=[];}
+ const el=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('fr-FR').format(n)+' FCFA';
+ function save(){try{localStorage.setItem(key,JSON.stringify(rows));}catch(e){}}
+ function render(){const sales=rows.filter(x=>x.type==='sale').reduce((a,x)=>a+x.amount,0), costs=rows.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0);el('cpRevenue').textContent=money(sales);el('cpExpenses').textContent=money(costs);el('cpBalance').textContent=money(sales-costs);el('cpList').innerHTML=rows.length?rows.slice().reverse().map(x=>`<div class="shipment"><div class="shiptop"><strong>${escapeHtml(x.label)}</strong><span class="status">${x.type==='sale'?'Recette':'Dépense'}</span></div><div class="route">${money(x.amount)}</div><div class="meta">${new Date(x.date).toLocaleString('fr-FR')}</div></div>`).join(''):'<div class="empty">Aucune opération enregistrée.</div>';}
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ el('cpForm').addEventListener('submit',e=>{e.preventDefault();const label=el('cpLabel').value.trim(),amount=Number(el('cpAmount').value);if(!label||!Number.isSafeInteger(amount)||amount<=0)return;rows.push({type:el('cpType').value,label,amount,date:new Date().toISOString()});save();render();e.target.reset();el('cpNotice').style.display='block';el('cpNotice').textContent='Opération enregistrée sur cet appareil.';});
+ el('cpClear').addEventListener('click',()=>{if(confirm('Effacer toutes les opérations enregistrées sur cet appareil ?')){rows=[];save();render();}});render();
+})();
+</script>
+
+<footer class="access-footer" aria-label="Lien d’accès à CargoTrack V6">
+ <div class="access-inner">
+  <p><strong>CargoTrack V6</strong><br>Votre application de suivi international des colis.</p>
+  <a class="access-link" href="#application" aria-label="Accéder à l’application CargoTrack V6">Ouvrir CargoTrack V6 ↗</a>
+ </div>
+</footer>
+</body></html>
